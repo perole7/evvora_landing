@@ -58,7 +58,7 @@ label.f{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
 input[type=email],input[type=text]{width:100%;padding:13px 14px;border:2px solid var(--night);background:#FFFBF2;font:inherit;border-radius:6px;margin-bottom:14px;color:var(--night)}
 fieldset{border:0;padding:0;margin:0 0 16px}
 legend{font-weight:700;font-size:14px;margin-bottom:8px}
-.opt{display:inline-flex;margin-right:8px;position:relative}
+.opt{display:inline-flex;margin:0 8px 8px 0;position:relative}
 .opt input{position:absolute;opacity:0}
 .opt span{padding:9px 14px;border:2px solid var(--night);border-radius:999px;font-weight:700;font-size:15px;cursor:pointer;transition:background .2s,color .2s}
 .opt input:checked+span{background:var(--night);color:var(--champ)}
@@ -147,6 +147,7 @@ footer{padding:28px 0;font-size:14px;color:var(--mist);border-top:1px solid rgba
               <legend>Eu sou</legend>
               <label class="opt"><input type="radio" name="perfil" value="organizador" checked><span>Organizador</span></label>
               <label class="opt"><input type="radio" name="perfil" value="freelancer"><span>Freelancer</span></label>
+              <label class="opt"><input type="radio" name="perfil" value="participante"><span>Festeiro</span></label>
             </fieldset>
             <button type="submit">Garantir meu lugar</button>
             <a class="wa-btn" href="https://chat.whatsapp.com/DMPG3nMJDbS6okEtnnFJ92" target="_blank" rel="noopener">Entre na comunidade do WhatsApp</a>
@@ -242,7 +243,7 @@ form.addEventListener('submit', async (e) => {
     if (!r.ok && r.status !== 409) throw new Error('falha');
     document.getElementById('formBody').innerHTML =
       '<div class="ok"><h2>Você está na lista.</h2><p>Avisaremos por e-mail assim que a Evvora abrir para ' +
-      (data.perfil === 'freelancer' ? 'freelancers' : 'organizadores') + '.</p><p style="margin-top:14px"><a class="wa-btn" href="' + WHATSAPP_URL + '" target="_blank" rel="noopener">Entrar na comunidade do WhatsApp</a></p></div>';
+      ({ organizador: 'organizadores', freelancer: 'freelancers', participante: 'festeiros' })[data.perfil] + '.</p><p style="margin-top:14px"><a class="wa-btn" href="' + WHATSAPP_URL + '" target="_blank" rel="noopener">Entrar na comunidade do WhatsApp</a></p></div>';
   } catch (err) {
     msg.textContent = 'Não foi possível enviar agora. Tente de novo em instantes.';
   }
