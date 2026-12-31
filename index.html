@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evvora: ingressos e equipe para a sua festa</title>
+<meta name="description" content="Venda ingressos, monte sua equipe e encontre trabalho em festas. Entre na lista de espera da Evvora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --night:#120B1E; --plum:#2A1245; --violet:#7B3FF2; --ember:#FF5A36; --champ:#F5E6C8; --mist:#B9AED0;
+  --display:'Syne','Arial Black',Impact,sans-serif;
+  --body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--champ);background:var(--night);line-height:1.6;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px;position:relative}
+
+/* Hero com feixes de luz */
+.hero{position:relative;padding:28px 0 96px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,var(--plum),var(--night) 70%)}
+.beams{position:absolute;inset:0;pointer-events:none}
+.beam{position:absolute;top:-4%;left:50%;width:46vw;height:110%;margin-left:-23vw;transform-origin:50% 0;
+  clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);mix-blend-mode:screen;filter:blur(3px);opacity:.34;
+  animation:sway 9s ease-in-out infinite alternate}
+.beam.b1{background:linear-gradient(180deg,var(--violet),transparent 85%);--a:-26deg;--b:6deg}
+.beam.b2{background:linear-gradient(180deg,var(--ember),transparent 80%);--a:22deg;--b:-8deg;animation-duration:11s;animation-delay:-3s;opacity:.26}
+.beam.b3{background:linear-gradient(180deg,var(--champ),transparent 75%);--a:-4deg;--b:14deg;animation-duration:13s;animation-delay:-6s;opacity:.14}
+@keyframes sway{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
+
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:72px}
+.logo{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:.01em}
+.top a{font-weight:700;text-decoration:none;border-bottom:2px solid var(--ember);padding-bottom:2px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,6vw,70px);line-height:1.04;letter-spacing:-.025em}
+h1 .l{display:block;opacity:0;transform:translateY(34px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+h1 .l:nth-child(2){animation-delay:.18s}
+h1 .l:nth-child(3){animation-delay:.36s}
+.lead{margin-top:26px;font-size:19px;max-width:29em;color:var(--mist);opacity:0;animation:up .9s .6s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* Ingresso */
+.tk{opacity:0;animation:up 1s .5s cubic-bezier(.2,.7,.2,1) forwards}
+.ticket{position:relative;background:linear-gradient(135deg,#FBEED2,#E9C98F);color:var(--night);padding:30px 28px 28px 42px;
+  animation:float 6s ease-in-out infinite;box-shadow:0 30px 80px rgba(255,90,54,.18);
+  -webkit-mask:radial-gradient(circle 13px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 13px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+@keyframes float{0%,100%{transform:rotate(1.4deg) translateY(0)}50%{transform:rotate(1.4deg) translateY(-10px)}}
+.ticket::before{content:"";position:absolute;left:19px;top:18px;bottom:18px;border-left:3px dashed var(--night);opacity:.3}
+.ticket h2{font-family:var(--display);font-size:22px;line-height:1.15;margin-bottom:6px}
+.ticket p.s{font-size:15px;margin-bottom:18px}
+label.f{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+input[type=email],input[type=text]{width:100%;padding:13px 14px;border:2px solid var(--night);background:#FFFBF2;font:inherit;border-radius:6px;margin-bottom:14px;color:var(--night)}
+fieldset{border:0;padding:0;margin:0 0 16px}
+legend{font-weight:700;font-size:14px;margin-bottom:8px}
+.opt{display:inline-flex;margin-right:8px;position:relative}
+.opt input{position:absolute;opacity:0}
+.opt span{padding:9px 14px;border:2px solid var(--night);border-radius:999px;font-weight:700;font-size:15px;cursor:pointer;transition:background .2s,color .2s}
+.opt input:checked+span{background:var(--night);color:var(--champ)}
+.opt input:focus-visible+span{outline:3px solid var(--ember);outline-offset:2px}
+button{width:100%;padding:15px;border:0;border-radius:6px;background:var(--ember);color:#fff;font:700 17px var(--body);cursor:pointer;transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,90,54,.4)}
+.msg{margin-top:12px;font-weight:700;min-height:1.4em;font-size:15px}
+.wa-btn{display:block;margin-top:10px;padding:14px;border-radius:6px;background:#25D366;color:#0A2A14;font:700 17px var(--body);text-align:center;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.wa-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,211,102,.35)}
+.wa-btn:focus-visible{outline:3px solid var(--night);outline-offset:2px}
+.ok{animation:up .6s forwards;opacity:0}
+
+/* Faixa de funções */
+.strip{border-block:1px solid rgba(245,230,200,.18);overflow:hidden;padding:18px 0;background:var(--night)}
+.track{display:flex;gap:44px;width:max-content;animation:run 32s linear infinite;font-family:var(--display);font-weight:700;font-size:22px;color:var(--mist)}
+.track span:nth-child(even){color:var(--ember)}
+@keyframes run{to{transform:translateX(-50%)}}
+
+section{padding:92px 0}
+h2.t{font-family:var(--display);font-weight:800;font-size:clamp(26px,3.6vw,42px);line-height:1.1;letter-spacing:-.02em;max-width:17em}
+.two{display:grid;grid-template-columns:1fr 1fr;margin-top:44px;gap:0}
+.panel{padding:42px 36px}
+.panel.a{background:linear-gradient(160deg,var(--ember),#B8321A);color:#fff}
+.panel.b{background:var(--plum);border:1px solid rgba(245,230,200,.2)}
+.panel h3{font-family:var(--display);font-size:21px;margin-bottom:18px;line-height:1.2}
+.panel ul{list-style:none;padding:0}
+.panel li{padding:14px 0;border-top:1px solid rgba(255,255,255,.28)}
+.panel li:first-child{border-top:0;padding-top:0}
+
+.plans{background:linear-gradient(180deg,var(--night),var(--plum))}
+.list{margin-top:40px}
+.row{display:grid;grid-template-columns:230px 1fr;gap:24px;padding:26px 0;border-top:1px solid rgba(245,230,200,.28);transition:padding-left .3s,background .3s}
+.row:last-child{border-bottom:1px solid rgba(245,230,200,.28)}
+.row:hover{padding-left:14px;background:rgba(123,63,242,.14)}
+.row b{font-family:var(--display);font-size:19px}
+.row span{color:var(--mist)}
+.note{margin-top:22px;font-size:15px;max-width:36em;color:var(--mist)}
+
+.cta{background:radial-gradient(ellipse at 80% 100%,rgba(255,90,54,.35),transparent 60%),var(--night)}
+.cta h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4.6vw,56px);line-height:1.05;letter-spacing:-.03em;max-width:14em}
+.cta a{display:inline-block;margin-top:30px;background:var(--champ);color:var(--night);padding:16px 28px;border-radius:6px;font-weight:700;text-decoration:none;transition:transform .2s,background .2s}
+.cta a:hover{transform:translateY(-3px);background:#fff}
+footer{padding:28px 0;font-size:14px;color:var(--mist);border-top:1px solid rgba(245,230,200,.14)}
+
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(max-width:820px){
+  .hero-grid,.two{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:6px}
+  .top{margin-bottom:44px}
+  .beam{width:90vw;margin-left:-45vw}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  h1 .l,.lead,.tk,.ok{opacity:1;transform:none}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="beams" aria-hidden="true"><div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div></div>
+  <div class="wrap">
+    <div class="top">
+      <div class="logo">Evvora</div>
+      <a href="#lista">Entrar na lista</a>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1><span class="l">Da venda do ingresso</span><span class="l">à equipe</span><span class="l">da festa.</span></h1>
+        <p class="lead">Venda ingressos, encontre DJ, garçom e segurança, ou ache trabalho em festas da sua cidade. Tudo no mesmo lugar.</p>
+      </div>
+
+      <div class="tk">
+        <form class="ticket" id="lista" novalidate>
+          <div id="formBody">
+            <h2>Seu lugar na lista de espera</h2>
+            <p class="s">Quem entrar agora ganha preço de lançamento.</p>
+            <label class="f" for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="voce@email.com" autocomplete="email" required>
+            <label class="f" for="cidade">Cidade</label>
+            <input type="text" id="cidade" name="cidade" placeholder="Ex.: Belo Horizonte" autocomplete="address-level2">
+            <fieldset>
+              <legend>Eu sou</legend>
+              <label class="opt"><input type="radio" name="perfil" value="organizador" checked><span>Organizador</span></label>
+              <label class="opt"><input type="radio" name="perfil" value="freelancer"><span>Freelancer</span></label>
+            </fieldset>
+            <button type="submit">Garantir meu lugar</button>
+            <a class="wa-btn" href="https://chat.whatsapp.com/DMPG3nMJDbS6okEtnnFJ92" target="_blank" rel="noopener">Entre na comunidade do WhatsApp</a>
+            <div class="msg" id="msg" role="status" aria-live="polite"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="strip" aria-hidden="true">
+  <div class="track">
+    <span>DJ</span><span>Garçom</span><span>Bartender</span><span>Segurança</span><span>Fotógrafo</span><span>Cerimonialista</span><span>Recepcionista</span><span>Cozinheiro</span>
+    <span>DJ</span><span>Garçom</span><span>Bartender</span><span>Segurança</span><span>Fotógrafo</span><span>Cerimonialista</span><span>Recepcionista</span><span>Cozinheiro</span>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2 class="t rv">Cada lado da festa tem o que precisa.</h2>
+    <div class="two rv">
+      <div class="panel a">
+        <h3>Para quem organiza</h3>
+        <ul>
+          <li>Venda ingressos com Pix e confira a entrada por QR Code.</li>
+          <li>Publique vagas ou busque DJ, garçom e segurança direto no catálogo.</li>
+          <li>Acompanhe vendas, lista de convidados e equipe em um painel só.</li>
+        </ul>
+      </div>
+      <div class="panel b">
+        <h3>Para quem trabalha em festas</h3>
+        <ul>
+          <li>Monte seu perfil com fotos, vídeos e disponibilidade.</li>
+          <li>Seja encontrado por organizadores da sua cidade.</li>
+          <li>Receba avaliações e apareça melhor nas buscas.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="plans">
+  <div class="wrap">
+    <h2 class="t rv">Comece sem pagar nada.</h2>
+    <div class="list rv">
+      <div class="row"><b>Evvora Free</b><span>Crie seus primeiros eventos, venda ingressos e publique vagas. Você paga uma pequena taxa só quando vende.</span></div>
+      <div class="row"><b>Evvora Creator</b><span>Eventos ilimitados, taxa menor por ingresso, contato direto com todos os freelancers, equipe e relatórios completos.</span></div>
+      <div class="row"><b>Freelancer Pro</b><span>Apareça no topo das buscas, ganhe selo de destaque, candidate-se a quantas vagas quiser e veja quem visitou seu perfil.</span></div>
+    </div>
+    <p class="note rv">Quem entrar na lista de espera recebe o preço de lançamento dos planos pagos.</p>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2 class="rv">A próxima festa começa pela sua equipe.</h2>
+    <a class="rv" href="#lista">Entrar na lista de espera</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Evvora, em desenvolvimento. Você receberá um e-mail quando abrirmos as primeiras vagas.</div>
+</footer>
+
+<script>
+// Os cadastros da lista de espera vão para a tabela "waitlist" do seu Supabase.
+// A chave publishable é pública por natureza; a segurança vem da regra de banco
+// que só permite inserir (ninguém consegue ler a lista por aqui).
+const SUPABASE_URL = "https://baauggmnwxfltvraboul.supabase.co";
+const WHATSAPP_URL = "https://chat.whatsapp.com/DMPG3nMJDbS6okEtnnFJ92";
+const SUPABASE_KEY = "sb_publishable_gmGGdzC2vpq2RbJEgEuViA_42Mgkn6B";
+
+const form = document.getElementById('lista');
+const msg = document.getElementById('msg');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = form.email.value.trim();
+  if (!/^\S+@\S+\.\S+$/.test(email)) {
+    msg.textContent = 'Digite um e-mail válido para entrar na lista.';
+    form.email.focus();
+    return;
+  }
+  const data = { email, cidade: form.cidade.value.trim(), perfil: form.perfil.value };
+  try {
+    const r = await fetch(SUPABASE_URL + '/rest/v1/waitlist', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ email: data.email, city: data.cidade || null, profile: data.perfil })
+    });
+    // 409 = e-mail já cadastrado: trata como sucesso
+    if (!r.ok && r.status !== 409) throw new Error('falha');
+    document.getElementById('formBody').innerHTML =
+      '<div class="ok"><h2>Você está na lista.</h2><p>Avisaremos por e-mail assim que a Evvora abrir para ' +
+      (data.perfil === 'freelancer' ? 'freelancers' : 'organizadores') + '.</p><p style="margin-top:14px"><a class="wa-btn" href="' + WHATSAPP_URL + '" target="_blank" rel="noopener">Entrar na comunidade do WhatsApp</a></p></div>';
+  } catch (err) {
+    msg.textContent = 'Não foi possível enviar agora. Tente de novo em instantes.';
+  }
+});
+
+// Aparição suave das seções ao rolar a página
+const els = document.querySelectorAll('.rv');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.15 });
+  els.forEach((el) => io.observe(el));
+} else {
+  els.forEach((el) => el.classList.add('in'));
+}
+</script>
+</body>
+</html>
